@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=6818273186, app-clip-bundle-id=com.ashwinn.tether.Clip, app-clip-display=card">
+  <title>Tether invitation</title>
+  <!--
+    A Tether invitation link: /tether/join/?i=<iCloud share link>.
+
+    Nobody normally lands here. With Tether installed, iOS opens Tether straight away; without
+    it, iOS opens Tether's App Clip, which keeps the invitation for Tether to join once it's
+    installed. This page is only for where neither can run (another browser, an in-app web
+    view): it goes straight on to the iCloud link inside, which opens Tether if it's there
+    and offers it from the App Store if not. Only an https iCloud share link is followed.
+  -->
+  <script>
+    (function () {
+      var appStore = 'https://apps.apple.com/app/id6818273186';
+      var target = appStore;
+      try {
+        var invite = new URLSearchParams(location.search).get('i');
+        if (invite && /^https:\/\/(www\.)?icloud\.com\/share\//.test(invite)) target = invite;
+      } catch (e) {}
+      location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <noscript><a href="https://apps.apple.com/app/id6818273186">Get Tether</a></noscript>
+</body>
+</html>

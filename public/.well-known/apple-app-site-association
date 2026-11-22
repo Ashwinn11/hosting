@@ -1,13 +1,33 @@
 {
   "applinks": {
-    "details": [{
-      "appIDs": [
-        "PVQK77DQWL.com.ashwinn.faceaura",
-        "PVQK77DQWL.com.morning-journal.app"
-      ],
-      "components": [
-        { "/": "/honestly/*" }
-      ]
-    }]
+    "details": [
+      {
+        "appIDs": [
+          "PVQK77DQWL.com.ashwinn.faceaura",
+          "PVQK77DQWL.com.morning-journal.app"
+        ],
+        "components": [
+          {
+            "/": "/honestly/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "PVQK77DQWL.com.ashwinn.tether"
+        ],
+        "components": [
+          {
+            "/": "/tether/join*",
+            "comment": "Tether invitations"
+          }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": [
+      "PVQK77DQWL.com.ashwinn.tether.Clip"
+    ]
   }
 }
