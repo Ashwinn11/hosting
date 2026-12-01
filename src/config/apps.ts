@@ -272,20 +272,20 @@ export const apps: AppConfig[] = [
     },
     legal: {
       privacyPolicy: `The short version
-tether has no accounts and no analytics, and your letters never pass through a server of ours. They travel through your own iCloud account and the iCloud account of the person you send them to. The developer can't read them, and neither can anyone else except the two of you.
-Two other things are involved, and neither sees your letters, your name, your photo or where you are: RevenueCat, which checks tether+ purchases, and tether's widget relay, which only wakes widgets (see Your widget).
+tether has no accounts and no analytics, and your letters never pass through a server of ours. They travel through your own iCloud account and the iCloud account of the person you send them to. The developer can't read them, and neither can anyone else except the two of you — unless one of you reports a letter, which sends that letter to the developer (see Reports and blocks).
+Three other things are involved, and none sees your letters, your name, your photo or where you are: RevenueCat, which checks tether+ purchases, tether's widget relay, which only wakes widgets (see Your widget), and the list of accounts removed from tether, which tether downloads (see Reports and blocks).
 
 What tether keeps, and where
 Your profile: your name, the photo you choose (if any), your city, and your approximate location.
 Your letters: what you wrote, the ink and handwriting you chose, when each one was sent, and when it was opened.
 Both live in iCloud, inside the friendship you share with each person, so that person can see them. A copy is kept on your iPhone so the app opens instantly and works offline.
-Letters, your name, photo, city and location are end-to-end encrypted with keys held in iCloud Keychain and shared only with the other person in each friendship. The rest (identifiers, dates, which ink and handwriting you used, and whether a letter has been opened) is stored with iCloud's standard protection, which is how iCloud knows where to deliver things.
+Letters, your name, photo, city and location are end-to-end encrypted with keys held in iCloud Keychain and shared only with the other person in each friendship. The rest — identifiers, dates, which ink and handwriting you used, and whether a letter has been opened — is stored with iCloud's standard protection, which is how iCloud knows where to deliver things.
 
 Who can see what
-Only the people you're connected to, and only what's in your friendship with them: your profile and the letters between you. Nobody can join a friendship without an invitation, and each invitation works once, for the first person who opens it, and never again.
+Only the people you're connected to, and only what's in your friendship with them: your profile and the letters between you. Nobody can join a friendship without an invitation, and each invitation works once — for the first person who opens it — and never again.
 
 Your location
-tether asks where you are only while it's open, at most once an hour, and takes a single approximate reading. Before it's stored or shared, it's rounded to a tenth of a degree, about 10 km, so it can place you in a city, never on a street.
+tether asks where you are only while it's open, at most once an hour, and takes a single approximate reading. Before it's stored or shared, it's rounded to a tenth of a degree — about 10 km — so it can place you in a city, never on a street.
 To name your city, tether looks the rounded point up with Apple Maps. Location is optional: you can type your city instead, and you can turn location off for tether at any time in Settings.
 
 Speaking a letter
@@ -298,12 +298,17 @@ Your widget
 If you add tether's widget, iOS gives it a push address. tether keeps that address in your profile, encrypted like the rest of it, so the people you're connected to can wake your widget when they throw something at you.
 To wake it, their tether sends your widget's push address to tether's relay, a small service the developer runs on Netlify, which asks Apple to refresh your widget. The relay receives that address and whether it belongs to a test build, nothing else: no letter, no name, nothing about either of you. It keeps none of it, though like any web service Netlify may log basic request details, such as an IP address, for a short time. Your widget then fetches what was thrown from iCloud itself.
 
+Reports and blocks
+tether checks the words of every letter on your iPhone, before it's sent and as it's shown, for objectionable language. That check happens entirely on the device; nothing is sent anywhere for it.
+When you report a letter or a person, or block someone, tether sends the developer a report through iCloud: tether's identifiers for you and for them, the name you know them by, whether you blocked them, the reason you chose and anything you wrote, and — only if you reported a letter — that letter's words and when it was sent. Reports are kept in tether's iCloud database, where only the developer can read them. They're used only to review what happened and enforce the Terms of Use, and kept only as long as that needs.
+To keep out accounts the developer has removed for breaking the Terms of Use, tether downloads a list of them from the developer's website, hosted on Netlify. The list holds only scrambled identifiers that can't be turned back into anyone's account. Downloading it sends nothing about you, though like any web service Netlify may log basic request details, such as an IP address, for a short time.
+
 Buying tether+
 tether+ is bought with your Apple Account, and Apple handles the payment; tether never sees your card.
 To know whether you have tether+, tether uses RevenueCat. It receives a random identifier made just for this app, what you've bought and when, and basic details such as your country, currency, device model and app version. It doesn't receive your letters, your profile or your location, and it isn't used to advertise to you. RevenueCat's own privacy policy covers what it keeps.
 
 What tether doesn't do
-No analytics. No advertising. No tracking across apps or websites. Nothing is sold. The developer has no access to your letters, your profile or anything else you keep in tether; the only thing that ever reaches a service of the developer's is a widget's push address, on its way to Apple.
+No analytics. No advertising. No tracking across apps or websites. Nothing is sold. The developer has no access to your letters, your profile or anything else you keep in tether. All that ever reaches the developer is a widget's push address, on its way to Apple, and the reports people choose to make (see Reports and blocks).
 
 Apple
 iCloud, Apple Maps, notifications and speech recognition are provided by Apple and covered by Apple's own privacy policy.
@@ -322,12 +327,15 @@ If this policy changes, the new version will be here and in the app, with its da
 tether is for sending letters to people who've accepted your invitation. It's for personal use. By using it you agree to these terms; if you don't, please don't use it.
 
 What you write
-Your letters are yours, and you're responsible for what you send. tether has no tolerance for objectionable content or abusive users: you agree not to send anything hateful, harassing, threatening, sexually explicit or unlawful, and not to use tether to deceive anyone. The person you write to receives what you send and can keep it for as long as the friendship lasts.
-If someone sends you something that breaks these terms, report them, from your conversation with them or from People. Reporting blocks them at once: they're removed with every letter between you, and can't reach you again unless you accept a new invitation from them. Your report goes to the developer, who responds within 24 hours. You can also block someone without reporting them.
+Your letters are yours, and you're responsible for what you send. tether has zero tolerance for objectionable content and abusive users: you agree not to send anything hateful, harassing, threatening, sexually explicit or unlawful, not to abuse anyone, and not to use tether to deceive anyone. The person you write to receives what you send and can keep it for as long as the friendship lasts.
+tether filters objectionable language: it won't send a letter containing it, and blots it out of any letter you receive.
+If someone sends you something that breaks these terms, report it: hold the letter down in your conversation, or use the flag on a letter you've opened. You can also report someone from your conversation with them or from People. Reporting blocks them too unless you choose not to, in which case the letter you reported is hidden. Blocking removes them at once, with every letter between you, and they can't reach you again unless you accept a new invitation from them. You can block someone without reporting them; the developer is told either way.
+The developer reviews every report within 24 hours, removes the objectionable content, and removes whoever sent it from tether. An account that's removed is suspended: its friendships end, the letters in them are removed, and it can no longer send letters, throws or invitations.
 
 tether+
-Using tether needs tether+: a yearly subscription, or a one-time purchase where that's offered.
-Monthly and yearly subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period. You can manage or cancel them in tether's Settings or your Apple Account subscriptions. The one-time lifetime purchase never renews. Refunds are handled by Apple.
+Using tether needs tether+: a monthly or yearly subscription, or a one-time purchase where that's offered. It covers the person who buys it.
+A subscription can start with a free trial, of the length shown before you start it, once per Apple Account. Unless you cancel at least 24 hours before the trial ends, your Apple Account is charged when it ends. After that, the subscription renews automatically at the price and billing interval shown at purchase unless you turn it off at least 24 hours before the current billing period ends, and your account is charged for the next billing period within the 24 hours before it begins. Buying a subscription during a free trial ends what's left of the trial.
+You can change or cancel the subscription any time in tether's Settings, under tether+, or in your Apple Account's subscriptions. Cancelling keeps tether+ until the end of the trial or the billing period you've paid for. The one-time purchase is paid once and never renews. Refunds are handled by Apple.
 Without tether+, tether opens on the way to get it. Your letters and friendships stay in your iCloud account meanwhile, until you delete them.
 
 iCloud
@@ -337,7 +345,7 @@ Invitations
 An invitation is for the one person you send it to. It works once. Please don't pass on invitations meant for someone else.
 
 How it's provided
-tether is provided as it is. Delivery depends on iCloud and your connection, so a letter can arrive late, though it won't be lost. Features may change, and tether may one day stop being offered.
+tether is provided as it is. Delivery depends on iCloud and your connection, so a letter can arrive late — though it won't be lost. Features may change, and tether may one day stop being offered.
 To the extent the law allows, the developer isn't liable for indirect or consequential losses arising from using tether. Nothing in these terms limits rights you have that can't be limited by law.
 
 Stopping
@@ -376,7 +384,7 @@ In People, or in your conversation with them, choose Report or Block. Reporting 
 
 Deleting everything
 Settings → Delete my data removes everything tether has kept, for you and from the friendships you started. It can't be undone.`,
-      lastUpdated: '14 October 2026'
+      lastUpdated: 'December 2026'
     },
     design: {
       primary: '#1B1F40',
