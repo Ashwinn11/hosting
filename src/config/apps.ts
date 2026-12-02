@@ -265,7 +265,7 @@ export const apps: AppConfig[] = [
         { question: 'Do we both need tether?', answer: 'Yes. You both need an iPhone signed in to iCloud. Invite them from the app with a link or a QR code, and once they\'ve opened it you\'re on each other\'s map.' },
         { question: 'How much does tether cost?', answer: 'tether+ is available as a monthly or yearly subscription, or a one-time lifetime purchase. Prices are shown in the app in your local currency.' },
         { question: 'Can anyone else read my letters?', answer: 'No. Letters live in your iCloud and theirs, end-to-end encrypted and shared only between the two of you. Your letters never pass through a server of ours, there are no accounts, and the developer can\'t read them.' },
-        { question: 'Does tether share my exact location?', answer: 'No. tether only ever places you in a city. Your location is rounded to about 10 km before it\'s stored or shared, and you can type your city instead of sharing location at all.' },
+        { question: 'Does tether share my exact location?', answer: 'No. Your location is rounded to about 1 km before it\'s stored or shared, so it shows the part of town you\'re in, never your street, and only to the people you\'re connected to. Live location, which moves your pin as you go, is optional and off with one switch, and you can type your city instead of sharing location at all.' },
         { question: 'Is there a widget?', answer: 'Yes. The Home Screen widget shows the two of you on the map with the last thing they sent, and you can throw a kiss or a hug straight from it.' },
         { question: 'Is tether on Android?', answer: 'No. tether is made for iPhone, and both of you need one.' },
       ]
@@ -285,7 +285,8 @@ Who can see what
 Only the people you're connected to, and only what's in your friendship with them: your profile and the letters between you. Nobody can join a friendship without an invitation, and each invitation works once — for the first person who opens it — and never again.
 
 Your location
-tether asks where you are only while it's open, at most once an hour, and takes a single approximate reading. Before it's stored or shared, it's rounded to a tenth of a degree — about 10 km — so it can place you in a city, never on a street.
+While tether is open, it takes a single approximate reading of where you are, at most once an hour. If you allow location Always and leave Live location on (Settings › Live location), iOS also wakes tether when you've moved a significant distance — usually 500 metres or more — so your place stays current for the people you're tethered to, even when tether is closed. tether never follows you continuously.
+Before your location is stored or shared, it's rounded to a hundredth of a degree — about 1 km — so it can place you in a part of town, never on a street. It's shared only with the people you're tethered to.
 To name your city, tether looks the rounded point up with Apple Maps. Location is optional: you can type your city instead, and you can turn location off for tether at any time in Settings.
 
 Speaking a letter
@@ -374,7 +375,7 @@ Inviting someone
 Tap Invite someone, then show them the QR code or send them the link. Each invitation is for one person and works once, so make a new one for each person you invite.
 
 My city is wrong
-tether reads your location only while it's open, at most once an hour. You can type your city instead in Settings → Edit profile.
+tether reads your location while it's open, at most once an hour, and as you move if Live location is on. You can type your city instead in Settings → Edit profile.
 
 Subscriptions and refunds
 Manage or cancel tether+ in tether's Settings under tether+, or in Settings → your name → Subscriptions. On a new iPhone, tap Restore on the tether+ screen and sign in with the same Apple Account. Refunds are handled by Apple at reportaproblem.apple.com.
