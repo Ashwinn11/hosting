@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>tether: App Store artwork preview</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f4f3f2; --ink: #1d1f3f; --muted: #6b6d85; --line: rgba(0,0,0,.08); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111218; --ink: #ecebf5; --muted: #9a9cb3; --line: rgba(255,255,255,.1); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 40px 0 6px; }
+  p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .frame { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .frame video, .frame img { display: block; width: 100%; height: auto; }
+  .safe { position: absolute; left: 28.57%; top: 29.95%; width: 42.86%; height: 40.16%; border: 2px dashed rgba(255, 59, 48, .75); border-radius: 6px; pointer-events: none; display: none; }
+  .frame.showsafe .safe { display: block; }
+  .phone { width: 390px; max-width: 100%; aspect-ratio: 390 / 260; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; }
+  label { font-size: 14px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; margin-bottom: 10px; cursor: pointer; }
+  .card { max-width: 600px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tether — App Store artwork</h1>
+  <p>Private preview of the product page header and the App Clip card. Not linked from the site.</p>
+
+  <h2>Product page header — 3840 × 1646 (21:9), 60 fps, 10.3 s loop, no audio</h2>
+  <label><input type="checkbox" id="safe"> Show Apple's art safe area (1646 × 661)</label>
+  <div class="frame" id="header">
+    <video src="header.mp4" autoplay muted loop playsinline></video>
+    <div class="safe"></div>
+  </div>
+
+  <h2>Roughly as an iPhone might crop it (centre of the frame)</h2>
+  <p>Apple hasn't published exactly how iPhone crops the header; this shows the middle of the frame at phone width.</p>
+  <div class="frame phone"><video src="header.mp4" autoplay muted loop playsinline></video></div>
+
+  <h2>App Clip card — 1800 × 1200</h2>
+  <div class="frame card"><img src="app-clip-card.png" alt="A paper plane flying along a dotted route between two people's faces"></div>
+</main>
+<script>
+  document.getElementById('safe').addEventListener('change', e => document.getElementById('header').classList.toggle('showsafe', e.target.checked));
+</script>
+</body>
+</html>
